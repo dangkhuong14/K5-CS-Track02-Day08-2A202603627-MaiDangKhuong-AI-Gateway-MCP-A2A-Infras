@@ -40,6 +40,14 @@ async def main() -> None:
                 print(f"\ncall_tool get_weather(city={city!r}):")
                 print("  ->", result.content[0].text)
 
+            # 3. Gọi tool dự báo nhiều ngày (get_forecast)
+            for city, days in [("Hà Nội", 5), ("Đà Lạt", 3)]:
+                result = await session.call_tool(
+                    "get_forecast", {"city": city, "days": days}
+                )
+                print(f"\ncall_tool get_forecast(city={city!r}, days={days}):")
+                print("  ->", result.content[0].text)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
